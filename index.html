@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow - Kanban Board</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>TaskFlow</h1>
+        <p>Manage your tasks easily!</p>
+
+        <div class="task-form">
+            <input type="text" placeholder="Enter task name">
+
+            <select>
+                <option>Low</option>
+                <option>Medium</option>
+                <option>High</option>
+            </select>
+
+            <button>Add Task</button>
+        </div>
+    </header>
+
+    <main class="board">
+
+        <section class="column">
+            <h2>To Do (3)</h2>
+
+            <div class="task-card">
+                <h3>Learn HTML</h3>
+                <span class="priority-high">High</span>
+                <p>Due: Dec 20</p>
+            </div>
+
+            <div class="task-card">
+                <h3>Practice CSS</h3>
+                <span class="priority-medium">Medium</span>
+                <p>Due: Dec 22</p>
+            </div>
+
+            <div class="task-card">
+                <h3>Create Portfolio</h3>
+                <span class="priority-low">Low</span>
+                <p>Due: Dec 25</p>
+            </div>
+        </section>
+
+        <section class="column">
+            <h2>In Progress (2)</h2>
+
+            <div class="task-card">
+                <h3>Learn JavaScript</h3>
+                <span class="priority-high">High</span>
+                <p>Due: Dec 23</p>
+            </div>
+
+            <div class="task-card">
+                <h3>Build Web Page</h3>
+                <span class="priority-medium">Medium</span>
+                <p>Due: Dec 26</p>
+            </div>
+        </section>
+
+        <section class="column">
+            <h2>Done (1)</h2>
+
+            <div class="task-card">
+                <h3>Install VS Code</h3>
+                <span class="priority-low">Low</span>
+                <p>Due: Dec 15</p>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
