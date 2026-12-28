@@ -1,42 +1,94 @@
-:root {
-    --high: #ff6b6b;
-    --medium: #ffc857;
-    --low: #4caf50;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
 body {
     font-family: Arial, sans-serif;
-    background-color: #f4f6f9;
-    margin: 0;
-    padding: 20px;
+    background: #f4f6fb;
+    color: #333;
 }
 
 header {
+    background: #292b45;
+    color: white;
     text-align: center;
-    margin-bottom: 30px;
+    padding: 25px;
 }
 
 header h1 {
-    color: #4b4ded;
-    font-size: 35px;
+    font-size: 32px;
+    margin-bottom: 8px;
 }
 
-.task-form {
-    margin-top: 20px;
+header p {
+    color: #d1d1e0;
 }
 
-input, select, button {
+main {
+    padding: 30px;
+    max-width: 1400px;
+    margin: auto;
+}
+
+.task-controls,
+.week3-controls {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+input,
+select {
     padding: 12px;
-    margin: 5px;
-    border-radius: 6px;
     border: 1px solid #ccc;
+    border-radius: 7px;
+    font-size: 14px;
+}
+
+#taskInput {
+    flex: 2;
+    min-width: 180px;
+}
+
+#searchInput {
+    flex: 1;
+    min-width: 180px;
 }
 
 button {
-    background-color: #4b4ded;
-    color: white;
+    padding: 12px 18px;
     border: none;
+    border-radius: 7px;
+    background: #635bff;
+    color: white;
     cursor: pointer;
+    font-size: 14px;
+}
+
+button:hover {
+    background: #4840d8;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+#clearBoard {
+    background: #e74c3c;
+}
+
+#clearBoard:hover {
+    background: #c0392b;
+}
+
+#importMessage {
+    margin-bottom: 20px;
+    font-size: 14px;
+    color: #333;
 }
 
 .board {
@@ -46,101 +98,96 @@ button {
 }
 
 .column {
-    background-color: #e6e9f0;
+    background: #e8eaf3;
     padding: 20px;
     border-radius: 10px;
-    min-height: 350px;
+    min-height: 400px;
 }
 
 .column h2 {
     text-align: center;
-    color: #333;
+    margin-bottom: 20px;
+    color: #292b45;
 }
 
-.task-card {
-    background-color: white;
-    padding: 15px;
-    margin: 15px 0;
-    border-radius: 8px;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-}
-
-.task-card h3 {
-    margin-top: 0;
-}
-
-.priority-high {
-    background-color: var(--high);
-    color: white;
-}
-
-.priority-medium {
-    background-color: var(--medium);
-    color: black;
-}
-
-.priority-low {
-    background-color: var(--low);
-    color: white;
-}
-
-.priority-high,
-.priority-medium,
-.priority-low {
-    padding: 5px 10px;
-    border-radius: 5px;
-    font-size: 12px;
-}
-
-.task-card p {
-    color: #777;
-    font-size: 13px;
-}
-
-@media (max-width: 700px) {
-    .board {
-        grid-template-columns: 1fr;
-    }
-}
-
-.task-form {
-    display: flex;
-    gap: 10px;
-    margin-bottom: 25px;
-}
-
-.task-form input,
-.task-form select {
-    padding: 10px;
-    border-radius: 5px;
-    border: 1px solid #ccc;
-}
-
-.task-form button {
-    padding: 10px 20px;
-    background: #2563eb;
-    color: white;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
+.task-list {
+    min-height: 300px;
 }
 
 .task-card {
     background: white;
     padding: 15px;
-    margin: 10px 0;
+    margin-bottom: 15px;
     border-radius: 8px;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
 }
 
-.task-card button {
-    margin: 5px;
-    padding: 6px 10px;
-    cursor: pointer;
-    border: none;
-    border-radius: 4px;
+.task-card h3 {
+    font-size: 16px;
+    margin-bottom: 12px;
+    overflow-wrap: anywhere;
 }
 
-.task-list {
-    min-height: 100px;
+.priority {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 12px;
+    margin-bottom: 12px;
+    text-transform: capitalize;
+}
+
+.low {
+    background: #d4edda;
+    color: #155724;
+}
+
+.medium {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.high {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+.task-actions {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+}
+
+.task-actions button {
+    padding: 7px 10px;
+    font-size: 12px;
+}
+
+.delete-btn {
+    background: #e74c3c;
+}
+
+.delete-btn:hover {
+    background: #c0392b;
+}
+
+@media (max-width: 768px) {
+
+    .board {
+        grid-template-columns: 1fr;
+    }
+
+    main {
+        padding: 15px;
+    }
+
+    .task-controls,
+    .week3-controls {
+        flex-direction: column;
+    }
+
+    .task-controls input,
+    .week3-controls input {
+        width: 100%;
+    }
 }

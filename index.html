@@ -1,33 +1,80 @@
-<link rel="stylesheet" href="style.css">
-<div class="task-form">
-    <input type="text" id="taskInput" placeholder="Enter task title">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow - Kanban Board</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
 
-    <select id="priority">
-        <option value="Low">Low</option>
-        <option value="Medium">Medium</option>
-        <option value="High">High</option>
-    </select>
+    <header>
+        <h1>TaskFlow</h1>
+        <p>Collaborative Sprint & Kanban Workspace</p>
+    </header>
 
-    <button id="addTask">Add Task</button>
-</div>
+    <main>
 
-<div class="board" id="board">
+        <section class="task-controls">
 
-    <div class="column">
-        <h2>To Do (<span id="todo-count">0</span>)</h2>
-        <div class="task-list" id="todo"></div>
-    </div>
+            <input
+                type="text"
+                id="taskInput"
+                placeholder="Enter a new task"
+            >
 
-    <div class="column">
-        <h2>Doing (<span id="doing-count">0</span>)</h2>
-        <div class="task-list" id="doing"></div>
-    </div>
+            <select id="priorityInput">
+                <option value="low">Low Priority</option>
+                <option value="medium" selected>Medium Priority</option>
+                <option value="high">High Priority</option>
+            </select>
 
-    <div class="column">
-        <h2>Done (<span id="done-count">0</span>)</h2>
-        <div class="task-list" id="done"></div>
-    </div>
+            <button id="addTaskBtn">Add Task</button>
 
-</div>
+        </section>
 
-<script src="script.js"></script>
+        <section class="week3-controls">
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search tasks..."
+            >
+
+            <button id="importTasks">
+                Import Sample Tasks
+            </button>
+
+            <button id="clearBoard">
+                Clear Board
+            </button>
+
+        </section>
+
+        <p id="importMessage"></p>
+
+        <section class="board">
+
+            <div class="column" data-status="todo">
+                <h2>To Do</h2>
+                <div id="todo" class="task-list"></div>
+            </div>
+
+            <div class="column" data-status="doing">
+                <h2>Doing</h2>
+                <div id="doing" class="task-list"></div>
+            </div>
+
+            <div class="column" data-status="done">
+                <h2>Done</h2>
+                <div id="done" class="task-list"></div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
