@@ -17,9 +17,14 @@ const searchInput = document.getElementById("searchInput");
 const importTasksBtn = document.getElementById("importTasks");
 const importMessage = document.getElementById("importMessage");
 const clearBoardBtn = document.getElementById("clearBoard");
+const boardStatus = document.getElementById("boardStatus");
 
 function saveTasks() {
-    localStorage.setItem("tasks", JSON.stringify(tasks));
+    try {
+        localStorage.setItem("tasks", JSON.stringify(tasks));
+    } catch (error) {
+        importMessage.textContent = "Your browser could not save the board. Check available storage and try again.";
+    }
 }
 
 function render() {
@@ -38,6 +43,9 @@ function render() {
 
         const card = document.createElement("div");
         card.className = "task-card";
+        card.draggable = true;
+        card.dataset.id = task.id;
+        card.setAttribute("aria-label", `${task.title}, ${task.priority} priority`);
 
         const title = document.createElement("h3");
         title.textContent = task.title;
@@ -63,12 +71,14 @@ function render() {
         }
 
         moveBtn.dataset.id = task.id;
+        moveBtn.setAttribute("aria-label", `${moveBtn.textContent}: ${task.title}`);
 
         const deleteBtn = document.createElement("button");
         deleteBtn.textContent = "Delete";
         deleteBtn.className = "delete-btn";
         deleteBtn.dataset.action = "delete";
         deleteBtn.dataset.id = task.id;
+        deleteBtn.setAttribute("aria-label", `Delete ${task.title}`);
 
         actions.appendChild(moveBtn);
         actions.appendChild(deleteBtn);
@@ -81,6 +91,49 @@ function render() {
 
     });
 }
+
+const board = document.querySelector(".board");
+
+board.addEventListener("dragstart", function(event) {
+    const card = event.target.closest(".task-card");
+    if (!card) return;
+    event.dataTransfer.setData("text/plain", card.dataset.id);
+    event.dataTransfer.effectAllowed = "move";
+    card.classList.add("is-dragging");
+});
+
+board.addEventListener("dragend", function(event) {
+    const card = event.target.closest(".task-card");
+    if (card) card.classList.remove("is-dragging");
+    board.querySelectorAll(".column.is-drag-over").forEach(column => column.classList.remove("is-drag-over"));
+});
+
+board.addEventListener("dragover", function(event) {
+    const column = event.target.closest(".column");
+    if (!column) return;
+    event.preventDefault();
+    event.dataTransfer.dropEffect = "move";
+    column.classList.add("is-drag-over");
+});
+
+board.addEventListener("dragleave", function(event) {
+    const column = event.target.closest(".column");
+    if (column && !column.contains(event.relatedTarget)) column.classList.remove("is-drag-over");
+});
+
+board.addEventListener("drop", function(event) {
+    const column = event.target.closest(".column");
+    if (!column) return;
+    event.preventDefault();
+    column.classList.remove("is-drag-over");
+    const task = tasks.find(item => item.id === event.dataTransfer.getData("text/plain"));
+    const status = column.dataset.status;
+    if (!task || task.status === status) return;
+    task.status = status;
+    saveTasks();
+    render();
+    boardStatus.textContent = `${task.title} moved to ${column.querySelector("h2").textContent}.`;
+});
 
 function addTask() {
 
@@ -114,7 +167,7 @@ taskInput.addEventListener("keydown", function(event) {
     }
 });
 
-document.querySelector(".board").addEventListener("click", function(event) {
+board.addEventListener("click", function(event) {
 
     const button = event.target.closest("button");
 
@@ -141,6 +194,10 @@ document.querySelector(".board").addEventListener("click", function(event) {
 
     saveTasks();
     render();
+
+    if (action !== "delete") {
+        boardStatus.textContent = `Task moved to ${document.querySelector(`[data-status="${action}"] h2`).textContent}.`;
+    }
 
 });
 

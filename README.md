@@ -1,44 +1,41 @@
-# TaskFlow - Collaborative Sprint & Kanban Workspace
+# TaskFlow – Collaborative Sprint & Kanban Workspace
 
-TaskFlow is a browser-based Kanban task management application.
-
-## Technologies Used
-
-- HTML
-- CSS
-- JavaScript
-- Local Storage
-- Fetch API
-- JSONPlaceholder API
+TaskFlow is a browser-based Kanban task management application developed using HTML, CSS and JavaScript.
 
 ## Features
 
-### Week 1
-- Kanban board layout.
-- Three task columns.
-- Priority-based task cards.
-
-### Week 2
-- Add new tasks.
+- Add and delete tasks.
 - Move tasks between columns.
-- Delete tasks.
-- Dynamic DOM manipulation.
-
-### Week 3
+- Drag and drop task cards.
 - Save tasks using Local Storage.
-- Restore tasks after refreshing.
-- Import sample tasks using JSONPlaceholder API.
-- API error handling using try/catch.
-- Live task search.
-- Clear board functionality.
+- Set task priorities and due dates.
+- Highlight columns during drag and drop.
+- Responsive design for mobile and desktop.
+- Task completion progress bar.
+- Keyboard-accessible task controls.
 
-## How to Run
+## Technologies Used
 
-1. Clone the repository.
-2. Open the folder in VS Code.
-3. Open index.html using Live Server.
-4. Start managing your tasks!
+- HTML5
+- CSS3
+- JavaScript
+- Local Storage
+- HTML Drag and Drop API
 
-## Internship
+## Installation
 
-Developed as part of the SkillMe Full Stack Engineer Internship.
+1. Clone this repository.
+2. Open the project folder.
+3. Open index.html in your browser.
+
+## GitHub Repository
+
+https://github.com/gopidesiyamini-alt/TaskFlow-Kanban-Board
+
+## Live Demo
+
+Add your GitHub Pages deployment URL here.
+
+## Developed During
+
+Full Stack Engineer Remote Internship – SkillMe
